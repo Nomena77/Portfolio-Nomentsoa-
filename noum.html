@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOMENTSOA A. - Ingénieur Réseau & Systèmes | OSPF, BGP, Linux, Ansible">
+    <title>nomentsoa | Core Infrastructure</title>
+    <link rel="stylesheet" href="no.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="noise"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Boot Sequence -->
+    <section id="boot-sequence" class="terminal-boot">
+        <div class="boot-header">
+            <span class="boot-logo">nomentsoa v2.4.1</span>
+            <span class="boot-time" id="boot-time"></span>
+        </div>
+        <div id="boot-log" class="boot-content"></div>
+        <div class="boot-progress">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </section>
+        <!-- Main Content -->
+    <main id="main-content" class="hidden">
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div class="nav-left">
+                <span class="logo">nomentsoa<span class="domain">.io</span></span>
+                <span class="status-indicator">
+                    <span class="dot"></span>
+                    <span class="status-text">ONLINE</span>
+                </span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#whoami" data-section="01">WHOAMI</a></li>
+                <li><a href="#interventions" data-section="02">INTERVENTIONS</a></li>
+                <li><a href="#stack" data-section="03">STACK</a></li>
+                <li><a href="#certifs" data-section="04">CERTIFS</a></li>
+                <li><a href="#journal" data-section="05">JOURNAL</a></li>
+                <li><a href="#access" data-section="06">ACCESS</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1 class="glitch" data-text="ANDRIANINA R.">NOMENTSOA A.</h1>
+                <p class="subtitle">Network Engineer | System Architect | Infrastructure Specialist</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-value">96%</span>
+                        <span class="stat-label">Resolution Rate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">200+</span>
+                        <span class="stat-label">Nodes Managed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">5Y</span>
+                        <span class="stat-label">In Production</span>
+                    </div>
+                </div>
+            </div>
+            <div class="network-viz" id="network-viz"></div>
+        </section>
+
+        <!-- Who Am I -->
+        <section id="whoami" class="section">
+            <h2 class="section-title"><span class="section-num">[01]</span> WHO_AM_I_</h2>
+            <div class="content-grid">
+                <div class="bio-text">
+                    <p>J'ai pas appris les réseaux. Je les ai vécus.</p>
+                    <p>Pendant que d'autres lisaient la théorie, je sniffais des trames à 3h du matin pour comprendre pourquoi un tunnel VPN tombait sans raison apparente. Cinq ans à l'ESPA m'ont donné les bases, mais c'est le terrain — même simulé — qui m'a forgé.</p>
+                    <p>150 tickets résolus en environnement Helpdesk Level 2. 96% de taux de résolution sur incidents critiques. Multi-sites, 200+ utilisateurs, infrastructures complexes. Active Directory, GPO, VOIP avec SIP/RTP, routage dynamique, segmentation VLAN.</p>
+                    <p>Je ne cherche pas à "apprendre". Je cherche à optimiser. À automatiser. À rendre invisible ce qui doit l'être.</p>
+                    <p>Les réseaux ne tombent pas par hasard. Ils tombent parce que quelqu'un n'a pas fait son travail correctement. Moi, je fais le mien.</p>
+                </div>
+                <div class="bio-terminal">
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <span class="terminal-title">system_info.sh</span>
+                            <div class="terminal-buttons">
+                                <span class="btn-close"></span>
+                                <span class="btn-minimize"></span>
+                                <span class="btn-maximize"></span>
+                            </div>
+                        </div>
+                        <div class="terminal-body">
+                            <pre id="system-info"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interventions -->
+        <section id="interventions" class="section section-dark">
+            <h2 class="section-title"><span class="section-num">[02]</span> CRITICAL_INTERVENTIONS_</h2>
+            <div class="interventions-grid">
+                <article class="intervention-card">
+                    <div class="card-header">
+                        <h3>Migration RIP → OSPF Multi-Sites</h3>
+                        <span class="severity critical">CRITICAL</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="incident-desc">Topologie 10 sites. Convergence instable après migration RIP. Perte de paquets intermittente. Routes flapping toutes les 40 secondes.</p>
+                        <div class="tech-details">
+                            <span class="tech-tag">OSPF</span>
+                            <span class="tech-tag">VLAN</span>
+                            <span class="tech-tag">Multi-Area</span>
+                        </div>
+                        <div class="code-block">
+                            <code>R1# show ip route ospf
+O    192.168.10.0/24 [110/20] via 10.0.1.2
+O IA 192.168.20.0/24 [110/30] via 10.0.1.3
+R1# show ip ospf neighbor
+Neighbor ID  Pri  State      Dead Time  Address
+10.0.1.2     1    FULL/DR    00:00:35   10.0.1.2</code>
+                        </div>
+                        <div class="result">
+                            <span class="result-label">RÉSULTAT:</span>
+                            <span class="result-value">Convergence < 5s | 0ms Packet Loss | 100% Uptime</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="intervention-card">
+                    <div class="card-header">
+                        <h3>Infrastructure AD/GPO Hardening</h3>
+                        <span class="severity high">HIGH</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="incident-desc">Déploiement contrôleur de domaine Windows Server 2019. Isolation des flux, automatisation backups, politique de sécurité stricte.</p>
+                        <div class="tech-details">
+                            <span class="tech-tag">Active Directory</span>
+                            <span class="tech-tag">PowerShell</span>
+                            <span class="tech-tag">GPO</span>
+                        </div>
+                        <div class="code-block">
+                            <code>PS C:\> Get-ADUser -Filter * | Measure-Object
+Count: 247
+PS C:\> Get-GPO -All | Where-Object {$_.DisplayName -like "*Security*"}
+PS C:\> Backup-GPO -All -Path "D:\Backups\GPO"</code>
+                        </div>
+                        <div class="result">
+                            <span class="result-label">RÉSULTAT:</span>
+                            <span class="result-value">200+ Nodes Secured | Automated Daily Backups</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="intervention-card">
+                    <div class="card-header">
+                        <h3>VOIP Infrastructure Debugging</h3>
+                        <span class="severity medium">MEDIUM</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="incident-desc">Qualité audio dégradée. Jitter > 50ms. Analyse SIP/RTP, reconfiguration QoS, priorisation trafic voix.</p>
+                        <div class="tech-details">
+                            <span class="tech-tag">SIP</span>
+                            <span class="tech-tag">RTP</span>
+                            <span class="tech-tag">QoS</span>
+                            <span class="tech-tag">Wireshark</span>
+                        </div>
+                        <div class="code-block">
+                            <code>SW1(config)# mls qos
+SW1(config)# interface GigabitEthernet0/1
+SW1(config-if)# mls qos trust dscp
+SW1(config-if)# priority-queue out</code>
+                        </div>
+                        <div class="result">
+                            <span class="result-label">RÉSULTAT:</span>
+                            <span class="result-value">Jitter < 10ms | MOS Score 4.2/5.0</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="intervention-card">
+                    <div class="card-header">
+                        <h3>VPN Site-to-Site IPSec Tunnel</h3>
+                        <span class="severity high">HIGH</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="incident-desc">Connexion sécurisée entre HQ et site distant. Chiffrement AES-256, authentification PSK, routage statique.</p>
+                        <div class="tech-details">
+                            <span class="tech-tag">IPSec</span>
+                            <span class="tech-tag">IKEv2</span>
+                            <span class="tech-tag">AES-256</span>
+                        </div>
+                        <div class="code-block">
+                            <code>R1(config)# crypto isakmp policy 10
+R1(config-isakmp)# encryption aes 256
+R1(config-isakmp)# hash sha256
+R1(config-isakmp)# authentication pre-share
+R1# show crypto ipsec sa | include encaps
+    #pkts encaps: 15847, #pkts encrypt: 15847</code>
+                        </div>
+                        <div class="result">
+                            <span class="result-label">RÉSULTAT:</span>
+                            <span class="result-value">Tunnel Stable | 99.8% Uptime | Zero Breaches</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Stack -->
+        <section id="stack" class="section">
+            <h2 class="section-title"><span class="section-num">[03]</span> SKILL_MATRIX_</h2>
+            <div class="matrix-container">
+                <div class="matrix-grid" id="skill-matrix"></div>
+            </div>
+            <div class="stack-details">
+                <div class="stack-category">
+                    <h4>Routing & Switching</h4>
+                    <p>OSPF, BGP, EIGRP, RIP, STP, VTP, VLAN, Trunking, EtherChannel</p>
+                </div>
+                <div class="stack-category">
+                    <h4>Security</h4>
+                    <p>IPSec, VPN, Firewall (iptables, pfSense), ACL, Port Security, 802.1X</p>
+                </div>
+                <div class="stack-category">
+                    <h4>Systems</h4>
+                    <p>Linux (RHEL, Ubuntu, Debian), Windows Server, Active Directory, DNS, DHCP</p>
+                </div>
+                <div class="stack-category">
+                    <h4>Automation</h4>
+                    <p>Ansible, Python, Bash, PowerShell, Git, Docker</p>
+                </div>
+                <div class="stack-category">
+                    <h4>Monitoring</h4>
+                    <p>Wireshark, tcpdump, Nagios, Zabbix, SNMP, Syslog</p>
+                </div>
+                <div class="stack-category">
+                    <h4>VOIP</h4>
+                    <p>SIP, RTP, Asterisk, QoS, Codec Analysis</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section id="certifs" class="section section-dark">
+            <h2 class="section-title"><span class="section-num">[04]</span> CERTIFICATIONS_</h2>
+            <div class="certifs-grid">
+                <div class="certif-card in-progress">
+                    <div class="certif-badge">
+                        <div class="badge-icon">CCNA</div>
+                    </div>
+                    <h4>Cisco Certified Network Associate</h4>
+                    <p class="certif-status">En cours | Exam prévu Q2 2026</p>
+                    <div class="certif-topics">
+                        <span>Network Fundamentals</span>
+                        <span>IP Connectivity</span>
+                        <span>Security Fundamentals</span>
+                    </div>
+                </div>
+                <div class="certif-card in-progress">
+                    <div class="certif-badge">
+                        <div class="badge-icon">RHCSA</div>
+                    </div>
+                    <h4>Red Hat Certified System Administrator</h4>
+                    <p class="certif-status">En cours | Exam prévu Q3 2026</p>
+                    <div class="certif-topics">
+                        <span>System Administration</span>
+                        <span>Storage Management</span>
+                        <span>Security & SELinux</span>
+                    </div>
+                </div>
+                <div class="certif-card completed">
+                    <div class="certif-badge">
+                        <div class="badge-icon">ESPA</div>
+                    </div>
+                    <h4>Ingénieur Télécommunications</h4>
+                    <p class="certif-status">ESPA Antananarivo | 2021-2026</p>
+                    <div class="certif-topics">
+                        <span>Réseaux & Systèmes</span>
+                        <span>Télécommunications</span>
+                        <span>Infrastructure IT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal -->
+        <section id="journal" class="section">
+            <h2 class="section-title"><span class="section-num">[05]</span> TECH_JOURNAL_</h2>
+            <div class="journal-grid">
+                <article class="journal-entry">
+                    <div class="entry-header">
+                        <h3>Pourquoi STP merde (et comment le réparer)</h3>
+                        <span class="entry-date">2026-01-08</span>
+                    </div>
+                    <div class="entry-content">
+                        <p>Une boucle de niveau 2 peut tuer un backbone en 4 secondes. J'ai vu un switch tomber à genoux parce qu'un stagiaire a branché deux ports ensemble. Le broadcast storm a saturé tous les liens en moins de temps qu'il n'en faut pour taper "show spanning-tree".</p>
+                        <p>La solution ? Configurer le Root Bridge manuellement. Ne jamais laisser l'élection se faire automatiquement. Utiliser BPDU Guard sur les ports access. Et surtout, documenter la topologie avant de toucher quoi que ce soit.</p>
+                        <p>STP n'est pas cassé. C'est juste que personne ne prend le temps de le configurer correctement. Résultat : convergence de 50 secondes au lieu de 2. Inacceptable en production.</p>
+                    </div>
+                    <div class="entry-tags">
+                        <span>#STP</span>
+                        <span>#Layer2</span>
+                        <span>#BroadcastStorm</span>
+                    </div>
+                </article>
+
+                <article class="journal-entry">
+                    <div class="entry-header">
+                        <h3>Debug BGP en 5 étapes</h3>
+                        <span class="entry-date">2026-01-05</span>
+                    </div>
+                    <div class="entry-content">
+                        <p>Le peering est UP mais les routes ne passent pas ? Avant de paniquer, checke dans cet ordre : 1) AS-Path (un AS en double tue la route), 2) Filtres d'entrée (route-map mal configurée), 3) Next-hop reachability (IGP qui suit pas), 4) Attributs BGP (LOCAL_PREF, MED), 5) Soft reconfig (clear ip bgp * soft).</p>
+                        <p>90% des problèmes BGP viennent d'une route-map foireuse ou d'un next-hop inaccessible. Le reste, c'est de la politique de routage mal pensée. BGP ne ment jamais. Si la route n'est pas là, c'est qu'il y a une raison.</p>
+                        <p>Dernier conseil : utilise "show ip bgp summary" avant tout. Si l'état n'est pas "Established", inutile de chercher plus loin.</p>
+                    </div>
+                    <div class="entry-tags">
+                        <span>#BGP</span>
+                        <span>#Routing</span>
+                        <span>#Troubleshooting</span>
+                    </div>
+                </article>
+
+                <article class="journal-entry">
+                    <div class="entry-header">
+                        <h3>Comment j'ai viré un malware avec iptables</h3>
+                        <span class="entry-date">2025-12-28</span>
+                    </div>
+                    <div class="entry-content">
+                        <p>Un serveur Linux qui envoie 50 000 requêtes par seconde vers une IP chinoise. Malware classique. Pas le temps d'attendre l'antivirus. Solution : bloquer l'IP en sortie avec iptables, isoler le processus avec netstat, kill le PID, puis nettoyer les cron jobs.</p>
+                        <p>Commande magique : "iptables -A OUTPUT -d [IP] -j DROP". Ensuite, "netstat -tulnp | grep [IP]" pour trouver le coupable. Dans mon cas, un script Python planqué dans /tmp. Suppression, reboot, scan complet.</p>
+                        <p>Leçon : un firewall bien configuré aurait bloqué ça dès le départ. Mais quand c'est trop tard, iptables reste ton meilleur ami. Rapide, efficace, sans fioritures.</p>
+                    </div>
+                    <div class="entry-tags">
+                        <span>#Security</span>
+                        <span>#iptables</span>
+                        <span>#Linux</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- Access -->
+        <section id="access" class="section">
+            <h2 class="section-title"><span class="section-num">[06]</span> REQUEST_ACCESS_</h2>
+            <div class="access-container">
+                <div class="terminal-window large">
+                    <div class="terminal-header">
+                        <span class="terminal-title">contact.sh</span>
+                        <div class="terminal-buttons">
+                            <span class="btn-close"></span>
+                            <span class="btn-minimize"></span>
+                            <span class="btn-maximize"></span>
+                        </div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-output">
+                            <p>$ whoami</p>
+                            <p class="output-line">admin@nomentsoa:~$ Network Engineer | System Administrator</p>
+                            <p>$ cat contact.txt</p>
+                            <p class="output-line">Email: nomentsoa.joel@protonmail.com</p>
+                            <p class="output-line">LinkedIn: /in/andrianina-r</p>
+                            <p class="output-line">GitHub: github.com/netghost</p>
+                            <p class="output-line">Location: Antananarivo, Madagascar</p>
+                            <p>$ request_access --level=admin</p>
+                        </div>
+                        <div class="terminal-input-line">
+                            <span class="prompt">root@netghost:~#</span>
+                            <input type="text" id="terminal-input" class="terminal-input" placeholder="Type your message..." autocomplete="off">
+                            <span class="cursor-blink">_</span>
+                        </div>
+                        <div id="terminal-response" class="terminal-response"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2026 nomentsoa | Built with blood, sweat, and packet captures</p>
+                <p class="footer-note">No templates. No frameworks. Just raw infrastructure.</p>
+            </div>
+        </footer>
+    </main>
+    <script src="no.js"></script>
+</body>
+</html>
